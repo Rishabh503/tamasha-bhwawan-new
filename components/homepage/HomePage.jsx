@@ -1,42 +1,35 @@
-import React from "react";
+import Heading from "../general/Heading";
+import FolkSongs from "./components/FolkSongs";
 import Hero from "./components/Hero";
+import RagaClock from "./components/RagaClock";
 import About from "./components/About";
 import Pathways from "./components/Pathways";
+import Joining from "./components/Joining";
 import Videos from "./components/Videos";
 import MusicChronicle from "./components/MusicChronicle";
 import Testimonials from "../general/Testimonials";
 import CTA from "../general/CTA";
 import { FAQSection } from "../about/FAQSection";
 import { homeFaqs } from "../../data/faq";
+import { currentRagaId } from "../../data/ragas";
 
-const HomePage = ({ articles }) => {
+export default function HomePage({ articles }) {
   return (
-    <div className="bg-[#160305] text-[#2b1810] overflow-x-hidden">
-      {/* 1. Hero Section */}
+    <>
       <Hero />
-
-      {/* 2. About Tamasha Bhawan (No riyaz planner) */}
+      <RagaClock initialRagaId={currentRagaId()} />
       <About />
-
-      {/* 3. The 2 Signature Courses */}
-      <Pathways />
-
-      {/* 4. Video Lessons from YouTube @TamashaBhawanMusic */}
+      <section id="courses" className="scroll-mt-[68px]">
+        <Heading hindi="बन्दिश" className="wrap pb-8 lg:pb-10">Two courses to choose from</Heading>
+        <Pathways />
+      </section>
+      <Joining />
+      <FolkSongs />
       <Videos />
-
-      {/* 5. Music Reading & Lore Section */}
       <MusicChronicle articles={articles} />
-
-      {/* 6. Testimonials */}
       <Testimonials />
-
-      {/* 7. Answers to common questions */}
       <FAQSection items={homeFaqs} />
-
-      {/* 8. Final Enrollment CTA */}
       <CTA />
-    </div>
+    </>
   );
-};
-
-export default HomePage;
+}

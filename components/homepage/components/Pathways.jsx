@@ -1,160 +1,33 @@
-"use client";
-
-import React from "react";
-import { motion } from "framer-motion";
-import { FaGraduationCap, FaCheckCircle, FaAward, FaCalendarAlt, FaClock, FaCertificate } from "react-icons/fa";
-import { GiMusicalNotes, GiBookmarklet } from "react-icons/gi";
 import Image from "next/image";
 import { programmes } from "../../../data/programmes";
 
-const Pathways = () => {
+const fields = ["bg-haldi", "bg-mineral"];
 
-  return (
-    <section id="courses" className="py-24 px-6 md:px-16 dark-velvet-bg text-white relative overflow-hidden">
-      {/* Victorian Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#d4af37]/5 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#3b0d11] border border-[#d4af37]/40 text-[#f5e6a8] font-cinzel text-xs font-bold uppercase tracking-widest mb-4">
-            <GiMusicalNotes className="text-[#e5c158]" /> Curated Classical Curriculums
-          </div>
-          
-          <h2 className="font-cinzel text-4xl sm:text-5xl font-black text-stone-100 tracking-tight mb-4">
-            Pathways to <span className="gold-gradient-text italic font-playfair font-normal">Musical Eminence</span>
-          </h2>
-          
-          <div className="flourish-divider w-48 mx-auto my-3">
-            <span>⚜</span>
-          </div>
-
-          <p className="font-cormorant text-xl text-[#f0e6d2]/85 leading-relaxed font-light mt-4">
-            Whether your aspiration is academic degree certification or heartfelt vocal expression, our bespoke courses are structured to elevate your musical spirit.
-          </p>
-        </div>
-
-        {/* 2 Courses Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
-          {programmes.map((c) => (
-            <motion.div
-              key={c.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className={`rounded-3xl overflow-hidden flex flex-col justify-between border-2 transition-all duration-300 hover:shadow-[0_0_40px_rgba(212,175,55,0.25)] ${
-                c.popular
-                  ? "bg-gradient-to-b from-[#33090e] via-[#200508] to-[#160305] border-[#d4af37] shadow-2xl relative"
-                  : "bg-gradient-to-b from-[#25060a] to-[#160305] border-[#d4af37]/30"
-              }`}
-            >
-              {/* Popular Flag */}
-              {c.popular && (
-                <div className="absolute top-4 right-4 z-20 px-3.5 py-1 rounded-full gold-gradient-bg text-[#1a0406] font-cinzel text-xs font-bold uppercase tracking-wider shadow-md flex items-center gap-1.5">
-                  <FaAward /> Most Enrolled
-                </div>
-              )}
-
-              {/* Course Header Banner Image */}
-              <div className="relative h-60 sm:h-72 overflow-hidden">
-                <Image
-                  src={c.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 600px, 100vw"
-                  className="object-cover filter brightness-90 hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#200508] via-[#200508]/40 to-transparent"></div>
-                
-                <div className="absolute bottom-4 left-6 right-6">
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#160305]/90 border border-[#d4af37]/50 text-[#f5e6a8] font-cinzel text-xs font-semibold mb-2">
-                    {c.badge}
-                  </span>
-                  <h3 className="font-cinzel text-2xl sm:text-3xl font-bold text-white leading-snug">
-                    {c.title}
-                  </h3>
-                </div>
-              </div>
-
-              {/* Course Content Details */}
-              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
-                <div>
-                  <h4 className="font-playfair italic text-[#e5c158] text-base mb-3">
-                    {c.subtitle}
-                  </h4>
-
-                  <p className="font-cormorant text-base sm:text-lg text-[#f0e6d2]/90 leading-relaxed mb-6">
-                    {c.desc}
-                  </p>
-
-                  {/* Metadata Chips */}
-                  <div className="flex flex-wrap gap-3 pb-6 mb-6 border-b border-[#d4af37]/20">
-                    <div className="flex items-center gap-2 text-xs font-sans-modern text-stone-300 bg-[#3b0d11]/60 px-3 py-1.5 rounded-lg border border-[#d4af37]/20">
-                      <FaCertificate className="text-[#e5c158]" />
-                      <span>{c.level}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-xs font-sans-modern text-stone-300 bg-[#3b0d11]/60 px-3 py-1.5 rounded-lg border border-[#d4af37]/20">
-                      <FaClock className="text-[#e5c158]" />
-                      <span>{c.duration}</span>
-                    </div>
-                  </div>
-
-                  {/* Features List */}
-                  <div className="space-y-3 mb-8">
-                    <span className="font-cinzel text-xs uppercase tracking-widest text-[#f5e6a8] font-bold block mb-2">
-                      Curriculum Highlights
-                    </span>
-                    {c.features.map((f, i) => (
-                      <div key={i} className="flex items-start gap-2.5">
-                        <FaCheckCircle className="text-[#d4af37] text-sm shrink-0 mt-1" />
-                        <span className="font-cormorant text-base text-stone-200 leading-tight">
-                          {f}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Enroll CTA */}
-                <div className="pt-4 border-t border-[#d4af37]/20">
-                  <a
-                    href={c.enrollLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-4 rounded-xl gold-gradient-bg text-[#1a0406] font-cinzel font-bold text-sm tracking-wider uppercase shadow-lg hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2.5"
-                  >
-                    <FaGraduationCap className="text-lg" />
-                    Enroll In This Course →
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Bottom Consultation Assistance Banner */}
-        <div className="mt-16 p-8 rounded-2xl bg-[#30080d]/80 border border-[#d4af37]/30 text-center flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="text-left">
-            <h4 className="font-cinzel text-xl font-bold text-white mb-1">Unsure which musical path suits your voice?</h4>
-            <p className="font-cormorant text-base text-[#f0e6d2]">
-              Connect with our master faculty for a preliminary voice assessment and curriculum guidance.
-            </p>
-          </div>
-          <a
-            href="https://wa.me/919310395103"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 px-6 py-3 bg-[#4a1017] hover:bg-[#61151f] text-[#f5e6a8] border border-[#d4af37]/50 rounded-xl font-cinzel text-xs font-bold uppercase tracking-wider transition"
-          >
-            Speak With Faculty (WhatsApp) →
-          </a>
-        </div>
-
+export default function Pathways({ headingLevel: Heading = "h3" }) {
+  return programmes.map((programme, index) => (
+    <article key={programme.id} id={programme.id} className={`grid scroll-mt-[68px] lg:grid-cols-12 ${fields[index % fields.length]}`}>
+      <div className={`relative min-h-72 overflow-hidden lg:col-span-5 ${index % 2 ? "lg:order-2" : ""}`}>
+        <Image src={programme.image} alt={programme.imageAlt} fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
       </div>
-    </section>
-  );
-};
-
-export default Pathways;
+      <div className="wrap py-12 lg:col-span-7 lg:py-20">
+        <p lang="hi" className="font-display t-hero rise">{programme.hindi}</p>
+        <Heading className="font-display t-head rise">{programme.title}</Heading>
+        <p className="t-lead rise mt-6 max-w-[52ch]">{programme.desc}</p>
+        <ul className="rise mt-8 grid max-w-4xl gap-x-8 gap-y-3 sm:grid-cols-2">
+          {programme.features.map((feature) => (
+            <li key={feature} className="flex gap-3">
+              <span aria-hidden="true" className="mt-2 size-2.5 shrink-0 bg-ink" />
+              {feature}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a className="btn" href={programme.enrollLink} target="_blank" rel="noopener noreferrer" aria-label={`Apply for ${programme.title}`}>
+            Apply for this course
+          </a>
+          <p className="font-medium">{programme.level}. {programme.duration}.</p>
+        </div>
+      </div>
+    </article>
+  ));
+}

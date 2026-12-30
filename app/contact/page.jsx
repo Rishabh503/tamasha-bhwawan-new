@@ -1,10 +1,14 @@
 "use client";
-import { useState } from 'react';
-import { AiOutlineMail, AiOutlinePhone } from "react-icons/ai";
-import { IoIosSend } from "react-icons/io";
-import { FaClock, FaMapMarkerAlt, FaCheckCircle, FaTelegramPlane } from "react-icons/fa";
-import { GiMusicalNotes } from "react-icons/gi";
-import emailjs from 'emailjs-com';
+import { useState } from "react";
+import Image from "next/image";
+import emailjs from "emailjs-com";
+import { siteConfig } from "../../data/metaData";
+
+const hours = [
+  ["Monday to Friday", "9 am to 9 pm"],
+  ["Saturday", "9 am to 6 pm"],
+  ["Sunday", "9 am to 4 pm"],
+];
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -30,273 +34,91 @@ const Contact = () => {
       formData,
       'nx8l8Db3kmBQLw3R7'
     ).then(
-      (response) => {
+      () => {
         setStatus({ sending: false, success: true, error: null });
         setFormData({ name: "", contact: "", email: "", subject: "", message: "" });
       },
-      (error) => {
-        setStatus({ sending: false, success: false, error: "Failed to send message. Please try again or reach out directly." });
+      () => {
+        setStatus({ sending: false, success: false, error: "Your message was not sent. Please try again, or call or WhatsApp us." });
       }
     );
   };
 
+  const field = (name, label, props = {}) => {
+    const Tag = props.rows ? "textarea" : "input";
+    return (
+      <div>
+        <label htmlFor={`contact-${name}`} className="mb-2 block font-medium">{label}</label>
+        <Tag
+          id={`contact-${name}`}
+          name={name}
+          required
+          value={formData[name]}
+          onChange={handleChange}
+          className="field-input"
+          {...props}
+        />
+      </div>
+    );
+  };
+
   return (
-    <div className="min-h-screen dark-velvet-bg text-[#f5e6a8] font-sans-modern py-12 sm:py-16 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
-      {/* Ambient background lighting */}
-      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#d4af37]/5 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-10 left-10 w-[500px] h-[500px] bg-[#800020]/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="grid lg:grid-cols-12">
+      <section className="wrap py-10 lg:col-span-6 lg:py-16">
+        <div>
+          <p lang="hi" className="font-display t-head hindi">संपर्क</p>
+          <h1 className="font-display t-hero">Contact us</h1>
+        </div>
+        <p className="t-lead mt-6 max-w-[40ch]">
+          Ask about admission, classes or exams. For a quick answer, call or WhatsApp us.
+        </p>
+        <address className="mt-10 space-y-2 not-italic">
+          <a href={`tel:${siteConfig.phone}`} className="font-display t-sub block hover:underline">+91 93103 95103</a>
+          <a href={`mailto:${siteConfig.email}`} className="font-display t-sub block break-all hover:underline">{siteConfig.email}</a>
+        </address>
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a className="btn" href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+          <a className="link font-semibold" href="https://t.me/tamashabhawanmusic" target="_blank" rel="noopener noreferrer">Telegram channel</a>
+        </div>
+        <h2 className="mt-14 text-xl font-semibold">Hours in Delhi</h2>
+        <dl className="mt-4 max-w-md space-y-2">
+          {hours.map(([day, time]) => (
+            <div key={day} className="flex justify-between gap-6">
+              <dt>{day}</dt>
+              <dd className="tabular-nums">{time}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
-      <div className="max-w-7xl mx-auto relative z-10 space-y-12">
-        
-        {/* Hero Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#2a070c] border border-[#d4af37]/40 text-[#d4af37] mb-2 shadow-lg">
-            <GiMusicalNotes size={24} />
+      <section className="wrap bg-haldi py-12 lg:col-span-6 lg:py-16">
+        <h2 className="font-display t-head">Write to us</h2>
+        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+          <div className="grid gap-5 sm:grid-cols-2">
+            {field("name", "Your name", { autoComplete: "name" })}
+            {field("contact", "Phone number", { type: "tel", autoComplete: "tel" })}
+            {field("email", "Email", { type: "email", autoComplete: "email" })}
+            {field("subject", "Subject", { placeholder: "Admission, exam or fees" })}
           </div>
-          <span className="text-xs font-cinzel font-bold uppercase tracking-[0.3em] text-[#d4af37] block">
-            Direct Communications & Inquiry
-          </span>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-cinzel text-white tracking-wide">
-            Get in Touch
-          </h1>
-          <div className="h-0.5 w-24 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent mx-auto my-3"></div>
-          <p className="text-base sm:text-xl text-[#f5e6a8]/90 font-cormorant italic leading-relaxed">
-            Have questions regarding admissions, vocal auditions, or certified taaleem? Send us a message and our gurus will respond promptly.
+          {field("message", "Message", { rows: 6, placeholder: "What you have learned so far, and what you want to study" })}
+          <button type="submit" disabled={status.sending} className="btn w-full sm:w-auto">
+            {status.sending ? "Sending" : "Send message"}
+          </button>
+          <p role="status" className="font-semibold">
+            {status.success && "Message sent. We will reply soon."}
+            {status.error}
           </p>
-        </div>
+        </form>
+      </section>
 
-        {/* 2-Column Split: Form (Left) and Contact Cards (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Column (7 of 12 cols): Send a Message Form */}
-          <div className="lg:col-span-7 bg-[#1e0508]/90 border border-[#d4af37]/35 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-md space-y-6">
-            <div className="border-b border-[#d4af37]/20 pb-4">
-              <span className="text-[10px] font-cinzel font-bold uppercase tracking-[0.2em] text-[#d4af37] block">
-                Message Dossier
-              </span>
-              <h2 className="text-2xl font-cinzel font-bold text-white tracking-wide mt-1">
-                Dispatch an Inquiry
-              </h2>
-            </div>
-
-            {status.success && (
-              <div className="p-4 rounded-2xl bg-[#0d2818] border border-[#4ade80]/50 text-[#4ade80] text-sm font-sans flex items-center gap-3">
-                <FaCheckCircle className="text-lg shrink-0" />
-                <span>Your message has been safely received. Our team will contact you shortly!</span>
-              </div>
-            )}
-
-            {status.error && (
-              <div className="p-4 rounded-2xl bg-[#2b080d] border border-[#f87171]/50 text-[#f87171] text-sm font-sans">
-                {status.error}
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label htmlFor="contact-name" className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
-                    Your Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="contact-name"
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="e.g. Pt. Rishabh Sharma"
-                    className="w-full bg-[#120204] border border-[#d4af37]/30 focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] focus:outline-none rounded-xl px-4 py-3 text-white text-sm transition"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label htmlFor="contact-contact" className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
-                    Contact Number *
-                  </label>
-                  <input
-                    type="tel"
-                    id="contact-contact"
-                    name="contact"
-                    required
-                    value={formData.contact}
-                    onChange={handleChange}
-                    placeholder="+91 98765 43210"
-                    className="w-full bg-[#120204] border border-[#d4af37]/30 focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] focus:outline-none rounded-xl px-4 py-3 text-white text-sm transition"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label htmlFor="contact-email" className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    id="contact-email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="student@example.com"
-                    className="w-full bg-[#120204] border border-[#d4af37]/30 focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] focus:outline-none rounded-xl px-4 py-3 text-white text-sm transition"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label htmlFor="contact-subject" className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
-                    Subject *
-                  </label>
-                  <input
-                    type="text"
-                    id="contact-subject"
-                    name="subject"
-                    required
-                    value={formData.subject}
-                    onChange={handleChange}
-                    placeholder="e.g. Admission / Exam Guidance"
-                    className="w-full bg-[#120204] border border-[#d4af37]/30 focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] focus:outline-none rounded-xl px-4 py-3 text-white text-sm transition"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="contact-message" className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
-                  Detailed Message *
-                </label>
-                <textarea
-                  rows={5}
-                  id="contact-message"
-                    name="message"
-                  required
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Share details about your prior musical learning, gharana interest, or specific questions..."
-                  className="w-full bg-[#120204] border border-[#d4af37]/30 focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] focus:outline-none rounded-2xl p-4 text-white text-sm resize-none transition"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={status.sending}
-                className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa7c11] text-[#160305] font-cinzel font-bold text-xs sm:text-sm tracking-widest uppercase rounded-xl shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:shadow-[0_0_30px_rgba(212,175,55,0.6)] hover:scale-[1.02] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
-              >
-                <IoIosSend className="text-lg" />
-                <span>{status.sending ? "Transmitting..." : "Send Message"}</span>
-              </button>
-            </form>
-          </div>
-
-          {/* Right Column (5 of 12 cols): Contact Info & Business Hours */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* Contact Details Card */}
-            <div className="bg-[#1e0508]/90 border border-[#d4af37]/35 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md space-y-5">
-              <div className="border-b border-[#d4af37]/20 pb-3">
-                <span className="text-[10px] font-cinzel font-bold uppercase tracking-[0.2em] text-[#d4af37] block">
-                  Official Channels
-                </span>
-                <h3 className="text-xl font-cinzel font-bold text-white tracking-wide mt-0.5">
-                  Contact Information
-                </h3>
-              </div>
-
-              <div className="space-y-4">
-                <a 
-                  href="mailto:tamashabhawan@gmail.com"
-                  className="flex items-center gap-4 p-3 rounded-2xl bg-[#140305]/80 border border-[#d4af37]/20 hover:border-[#d4af37]/50 transition group"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-[#2a070c] border border-[#d4af37]/40 text-[#d4af37] flex items-center justify-center text-xl group-hover:scale-105 transition shrink-0">
-                    <AiOutlineMail />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-cinzel uppercase tracking-wider text-[#d4af37] block">Official Email</span>
-                    <span className="text-sm font-semibold text-white truncate block">tamashabhawan@gmail.com</span>
-                  </div>
-                </a>
-
-                <a 
-                  href="tel:+919310395103"
-                  className="flex items-center gap-4 p-3 rounded-2xl bg-[#140305]/80 border border-[#d4af37]/20 hover:border-[#d4af37]/50 transition group"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-[#2a070c] border border-[#d4af37]/40 text-[#d4af37] flex items-center justify-center text-xl group-hover:scale-105 transition shrink-0">
-                    <AiOutlinePhone />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-cinzel uppercase tracking-wider text-[#d4af37] block">Helpline & WhatsApp</span>
-                    <span className="text-sm font-semibold text-white truncate block">+91 93103 95103</span>
-                  </div>
-                </a>
-
-                <a 
-                  href="https://t.me/tamashabhawanmusic" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-3 rounded-2xl bg-[#140305]/80 border border-[#d4af37]/20 hover:border-[#d4af37]/50 transition group"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-[#2a070c] border border-[#d4af37]/40 text-[#d4af37] flex items-center justify-center text-xl group-hover:scale-105 transition shrink-0">
-                    <FaTelegramPlane />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-cinzel uppercase tracking-wider text-[#d4af37] block">Telegram Channel</span>
-                    <span className="text-sm font-semibold text-white truncate block">@tamashabhawanmusic</span>
-                  </div>
-                </a>
-
-                <div className="flex items-center gap-4 p-3 rounded-2xl bg-[#140305]/80 border border-[#d4af37]/20">
-                  <div className="w-12 h-12 rounded-xl bg-[#2a070c] border border-[#d4af37]/40 text-[#d4af37] flex items-center justify-center text-xl shrink-0">
-                    <FaMapMarkerAlt />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-cinzel uppercase tracking-wider text-[#d4af37] block">Sanctuary Location</span>
-                    <span className="text-sm font-semibold text-white truncate block">Delhi, India • Serving Worldwide</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Business & Riyaz Hours Card */}
-            <div className="bg-gradient-to-b from-[#2e080c] to-[#1a0406] border-2 border-[#d4af37]/40 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4">
-              <div className="border-b border-[#d4af37]/20 pb-3">
-                <span className="text-[10px] font-cinzel font-bold uppercase tracking-[0.2em] text-[#d4af37] block">
-                  Studio Schedule
-                </span>
-                <h3 className="text-xl font-cinzel font-bold text-white tracking-wide mt-0.5 flex items-center gap-2">
-                  <FaClock className="text-[#d4af37] text-base" /> Sabha & Riyaz Hours
-                </h3>
-              </div>
-
-              <div className="space-y-3 text-sm">
-                <div className="flex justify-between items-center py-1.5 border-b border-[#d4af37]/10">
-                  <span className="text-stone-300 font-medium">Monday — Friday</span>
-                  <span className="font-mono font-bold text-[#f5e6a8] bg-[#140305] px-2.5 py-0.5 rounded-lg border border-[#d4af37]/20">
-                    9:00 AM — 9:00 PM IST
-                  </span>
-                </div>
-                <div className="flex justify-between items-center py-1.5 border-b border-[#d4af37]/10">
-                  <span className="text-stone-300 font-medium">Saturday</span>
-                  <span className="font-mono font-bold text-[#f5e6a8] bg-[#140305] px-2.5 py-0.5 rounded-lg border border-[#d4af37]/20">
-                    9:00 AM — 6:00 PM IST
-                  </span>
-                </div>
-                <div className="flex justify-between items-center py-1.5">
-                  <span className="text-stone-300 font-medium">Sunday</span>
-                  <span className="font-mono font-bold text-[#f5e6a8] bg-[#140305] px-2.5 py-0.5 rounded-lg border border-[#d4af37]/20">
-                    9:00 AM — 4:00 PM IST
-                  </span>
-                </div>
-              </div>
-
-              <p className="text-xs text-[#e6ca65]/70 font-cormorant italic pt-2 border-t border-[#d4af37]/15">
-                * Weekend live masterclasses and baithak sessions are conducted as per cohort announcements.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
+      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[5/2] lg:col-span-12">
+        <Image
+          src="/images/ragamala/dhanashri.jpg"
+          alt="Detail of Dhanashri Ragini: a rider on a white horse arrives with three attendants"
+          fill
+          sizes="100vw"
+          className="object-cover object-[50%_88%]"
+        />
       </div>
     </div>
   );

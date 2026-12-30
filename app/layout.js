@@ -1,4 +1,4 @@
-import { Cinzel, Cormorant_Garamond, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Hind, Playfair_Display, Plus_Jakarta_Sans, Rozha_One, Yatra_One } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Navbar } from "../components/general/NavBar";
@@ -7,12 +7,18 @@ import { JsonLd } from "../components/general/JsonLd";
 import { globalMetadata, siteJsonLd } from "../data/metaData";
 import { AuthProvider } from "../context/AuthContext";
 
-const cinzel = Cinzel({ variable: "--font-cinzel", subsets: ["latin"] });
+const rozha = Rozha_One({ variable: "--font-rozha", subsets: ["latin"], weight: "400" });
+const yatra = Yatra_One({ variable: "--font-yatra", subsets: ["devanagari"], weight: "400" });
+const hind = Hind({ variable: "--font-hind", subsets: ["latin"], weight: ["400", "500", "600"] });
+
+// Used only by the admin and live-quiz screens.
+const cinzel = Cinzel({ variable: "--font-cinzel", subsets: ["latin"], preload: false });
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
+  preload: false,
 });
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -23,7 +29,7 @@ const playfair = Playfair_Display({
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-sans", subsets: ["latin"], preload: false });
 
 export const metadata = globalMetadata;
-export const viewport = { themeColor: "#1c0406" };
+export const viewport = { themeColor: "#f5f7f4" };
 
 export default function RootLayout({ children }) {
   return (
@@ -31,7 +37,7 @@ export default function RootLayout({ children }) {
       <AuthProvider>
         <html
           lang="en-IN"
-          className={`${cinzel.variable} ${cormorant.variable} ${playfair.variable} ${jakarta.variable}`}
+          className={`${rozha.variable} ${yatra.variable} ${hind.variable} ${cinzel.variable} ${cormorant.variable} ${playfair.variable} ${jakarta.variable}`}
         >
           <body className="antialiased">
             <JsonLd data={siteJsonLd} />

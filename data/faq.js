@@ -24,23 +24,28 @@ export const homeFaqs = [
 
 export const aboutFaqs = [
   {
-    question: "What Makes Learning at Tamasha Bhawan Comprehensive?",
-    answer: "At Tamasha Bhawan, disciples receive both foundational practical taaleem and rigorous theoretical knowledge of Hindustani classical music. Beyond vocal technique and ragas, students master the cultural, philosophical, and historical lineage of Gharanas. This comprehensive approach equips learners to perform with artistic depth and excel in prestigious evaluations."
+    question: "What will I learn at Tamasha Bhawan?",
+    answer:
+      "You learn to sing and to understand what you sing. Practical lessons cover voice, swara, raga and khayal. Theory lessons cover the history of the music, the gharanas and the treatises.",
   },
   {
-    question: "How Can You Get Admission to Tamasha Bhawan?",
-    answer: "To ensure customized guidance, aspirants submit an audio recording of their vocal rendition along with a brief registration profile. Our gurus assess voice texture, swara alignment, and riyaz baseline to assign the candidate to the ideal syllabus tier."
+    question: "How do I get admission?",
+    answer:
+      "Fill in the admission form and send a recording of your singing. A teacher listens for voice, pitch and practice habits, then suggests the level that suits you.",
   },
   {
-    question: "Does Tamasha Bhawan Offer Both Online and Offline Classes?",
-    answer: "Yes! Tamasha Bhawan offers high-definition interactive live online masterclasses worldwide (with active disciples across India, Dubai, UK, and USA) as well as offline studio sessions in Delhi. All students access recorded archives, notation dossiers, and live practice sabhas."
+    question: "Are classes online or offline?",
+    answer:
+      "Both. You can join live online classes from anywhere in the world or attend in Delhi. Students also get recordings and notation to practise with.",
   },
   {
-    question: "How Does Tamasha Bhawan Make Learning Fun and Engaging?",
-    answer: "True to the word 'Tamasha' (joyful celebration), our riyaz ecosystem turns traditional rigor into an exhilarating voyage. Through gamified evaluations, live riyaz circles, and interactive peer sabhas, classical music becomes an uplifting daily devotion rather than a tedious drill."
+    question: "What makes the classes enjoyable?",
+    answer:
+      "Tamasha means a joyful show. We use live quizzes, group riyaz and sessions where students sing for each other, so practice does not feel like a drill.",
   },
   {
-    question: "How Does Tamasha Bhawan Help Students Get Certified?",
-    answer: "Tamasha Bhawan prepares candidates for certified examinations affiliated with Gandharva Mahavidyalaya Pune, ranging from Prarambhik to Visharad diplomas, as well as UGC NET Music preparation. Our structured curriculum and mock evaluation arenas ensure top distinctions."
-  }
+    question: "Can I earn a certificate?",
+    answer:
+      "Tamasha Bhawan prepares you for Gandharva Mahavidyalaya vocal exams from Prarambhik to Visharad. The certificate comes from the examining body after you pass. We also prepare students for UGC NET Music.",
+  },
 ];

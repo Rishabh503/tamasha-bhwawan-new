@@ -4,14 +4,14 @@ export const metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <div className="min-h-[70vh] dark-velvet-bg text-white flex flex-col items-center justify-center text-center p-6">
-      <h1 className="font-cinzel text-3xl font-bold text-[#f5e6a8]">Page not found</h1>
-      <p className="font-cormorant text-xl mt-3">This page has moved or never existed.</p>
-      <nav aria-label="Suggested pages" className="flex flex-wrap justify-center gap-6 mt-6 font-cinzel text-sm underline">
-        <Link href="/">Home</Link>
-        <Link href="/courses">Courses</Link>
-        <Link href="/articles">Articles</Link>
-        <Link href="/contact">Contact</Link>
+    <div className="wrap grid min-h-[70vh] content-center bg-haldi py-16">
+      <h1 className="font-display t-hero">Page not found</h1>
+      <p className="t-lead mt-6">This page has moved or never existed. Try one of these.</p>
+      <nav aria-label="Suggested pages" className="t-lead mt-8 flex flex-wrap gap-8 font-semibold">
+        <Link className="link" href="/">Home</Link>
+        <Link className="link" href="/courses">Courses</Link>
+        <Link className="link" href="/articles">Articles</Link>
+        <Link className="link" href="/contact">Contact</Link>
       </nav>
     </div>
   );

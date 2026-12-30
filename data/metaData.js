@@ -10,6 +10,8 @@ export const siteConfig = {
   logo: "https://res.cloudinary.com/dhe9p6bo0/image/upload/v1745699335/WhatsApp_Image_2025-04-27_at_01.46.00_31d81b70-removebg-preview_riv0f9.png",
   phone: "+919310395103",
   email: "tamashabhawan@gmail.com",
+  whatsapp: "https://wa.me/919310395103",
+  admissionForm: "https://forms.gle/DMSC7CvMzZvCq8feA",
   sameAs: [
     "https://www.youtube.com/@TamashaBhawanMusic",
     "https://t.me/tamashabhawanmusic",
@@ -233,7 +235,10 @@ export function articleJsonLd(article) {
     image: absoluteUrl(article.coverImage || defaultImage.url),
     datePublished: article.createdAt,
     dateModified: article.updatedAt,
-    author: { "@type": "Person", name: article.authorName },
+    author:
+      article.authorName === siteConfig.siteName
+        ? { "@id": orgId }
+        : { "@type": "Person", name: article.authorName },
     publisher: { "@id": orgId },
     isPartOf: { "@id": websiteId },
     mainEntityOfPage: url,

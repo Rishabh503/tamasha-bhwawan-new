@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* Public site. The colours come from the ragamala paintings in /public/images/ragamala. */
+@theme {
+  --color-ground: #f5f7f4;
+  --color-panel: #e4eae2;
+  --color-ink: #14231f;
+  --color-soft: #475852;
+  --color-sindoor: #bf3516;
+  --color-haldi: #f3b92f;
+  --color-mineral: #8dbb9d;
+  --color-forest: #1c4637;
+  --color-night: #1d3f52;
+}
+
 
 :root {
   /* --font-cinzel, --font-cormorant, --font-playfair and --font-sans come from next/font in app/layout.js */
@@ -12,11 +25,234 @@
 }
 
 body {
+  font-family: var(--font-hind), sans-serif;
+  background-color: var(--color-ground);
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  overflow-x: clip;
+}
+
+/* Admin and live-quiz screens keep the earlier dark theme. */
+.legacy {
   font-family: var(--font-cormorant), serif;
   background-color: #160305;
   color: #2b1810;
-  overflow-x: hidden;
 }
+
+.font-display {
+  font-family: var(--font-rozha), serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+/* Hindi is hand-painted, after the lettering on old railway station boards. */
+:is(.font-display[lang="hi"], .font-display [lang="hi"]) {
+  font-family: var(--font-yatra), sans-serif;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+.hindi { color: var(--color-sindoor); }
+.on-dark .hindi { color: var(--color-haldi); }
+
+.footer-name { white-space: nowrap; font-size: 18.3vw; line-height: 1.15 !important; }
+
+.t-hero { font-size: clamp(2.5rem, 6.2vw, 7rem); }
+.t-head { font-size: clamp(2.125rem, 4.4vw, 4.75rem); }
+.t-sub { font-size: clamp(1.5rem, 2.2vw, 2.25rem); line-height: 1.1; }
+.t-lead { font-size: clamp(1.1875rem, 1.45vw, 1.4375rem); line-height: 1.5; }
+
+.wrap { padding-inline: clamp(1rem, 2.4vw, 2.25rem); }
+.section { padding-block: clamp(4rem, 6.5vw, 7rem); }
+
+/* Buttons take the opposite of the field they sit on. */
+.btn {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.75rem;
+  font-weight: 600;
+  background: var(--color-ink);
+  color: var(--color-ground);
+  cursor: pointer;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.on-dark { color: var(--color-ground); }
+.on-dark .btn { background: var(--color-ground); color: var(--color-ink); }
+.btn:hover { opacity: 0.86; }
+.btn:active { transform: translateY(2px); }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.link:hover { text-decoration-thickness: 4px; }
+
+.field-input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  color: var(--color-ink);
+}
+.field-input::placeholder { color: #5f6f69; }
+
+.zoom { overflow: hidden; }
+.zoom img { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+a:hover .zoom img, .zoom:hover img { transform: scale(1.03); }
+
+:where(a, button, summary, input, textarea):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+summary::-webkit-details-marker { display: none; }
+summary { list-style: none; }
+
+/* The hero looks out from inside a bhawan, a grand house, through one carved arch at the night sky. */
+.bhawan {
+  --arch: url(#tall-arch);
+  position: relative;
+  display: flex;
+  min-height: calc(100svh - 68px);
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  overflow: hidden;
+  padding-top: 15svh;
+  /* carved flowers in the sandstone */
+  background: #a93a1c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='%238e2c13'%3E%3Cpath id='f' d='M32 14q6 8 0 16q-6-8 0-16M32 50q6-8 0-16q-6 8 0 16M14 32q8-6 16 0q-8 6-16 0M50 32q-8-6-16 0q8 6 16 0M0 0h9L0 9zM64 0v9l-9-9zM0 64v-9l9 9zM64 64h-9l9-9z'/%3E%3C/svg%3E") center top;
+}
+.bhawan-arch {
+  position: absolute;
+  inset: 0.75rem clamp(0.5rem, 5.5vw, 7rem) 2rem;
+  padding: clamp(6px, 0.8vw, 14px) clamp(6px, 0.8vw, 14px) 0;
+  background: #eab183;
+  clip-path: var(--arch);
+}
+.bhawan-sky { position: relative; height: 100%; background: var(--color-night); clip-path: var(--arch); }
+.stars {
+  mask-image: radial-gradient(ellipse 42% 36% at 50% 38%, transparent 90%, #000); /* no stars behind the words */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300' fill='%23f3e3b0'%3E%3Ccircle cx='32' cy='44' r='1.6'/%3E%3Ccircle cx='128' cy='18' r='1'/%3E%3Ccircle cx='206' cy='96' r='1.4'/%3E%3Ccircle cx='300' cy='38' r='1.8'/%3E%3Ccircle cx='388' cy='120' r='1'/%3E%3Ccircle cx='70' cy='160' r='1.1'/%3E%3Ccircle cx='168' cy='210' r='1.6'/%3E%3Ccircle cx='270' cy='180' r='1'/%3E%3Ccircle cx='350' cy='240' r='1.5'/%3E%3Ccircle cx='24' cy='262' r='1.2'/%3E%3C/svg%3E");
+}
+/* Far rooftops, kept quiet so the painted musicians stay in front. */
+.skyline {
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='300' fill='%232a5266'%3E%3Cpath d='M0 140h640v160H0zM40 140V96h8c-10-22 20-26 32-46c12 20 42 24 32 46h8v44h-10v-36H92v36H68v-36H50v36zM250 140V78h12c-18-38 34-42 58-76c24 34 76 38 58 76h12v62h-14V88h-32v52h-48V88h-32v52zM520 140V96h8c-10-22 20-26 32-46c12 20 42 24 32 46h8v44h-10v-36h-18v36h-24v-36h-18v36z'/%3E%3C/svg%3E") center bottom / auto 100% repeat-x;
+}
+.lamp { display: none; position: absolute; top: 0; width: clamp(1.5rem, 3vw, 3.5rem); height: auto; margin-top: 14svh; transform-origin: 50% 0; }
+.carpet {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(4.75rem, 7.2vw, 7.5rem);
+  background: #6d1f2b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='30'%3E%3Cpath d='M0 0h48v5H0zM0 25h48v5H0z' fill='%23f3b92f'/%3E%3Cpath d='M0 5h48v20H0z' fill='%231c4637'/%3E%3Cpath d='M24 7l10 8-10 8-10-8zM0 9l7 6-7 6zM48 9l-7 6 7 6z' fill='%23eab183'/%3E%3Cpath d='M24 11l5 4-5 4-5-4z' fill='%23a93a1c'/%3E%3C/svg%3E") center top repeat-x;
+}
+.cast { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; row-gap: 0.25rem; --tall: min(24vw, 13svh); }
+.player { display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: transform 0.25s ease; }
+.player:hover { transform: translateY(-3%); }
+.player img { width: auto; max-width: none; height: calc(var(--tall) * var(--h)); }
+.swara { font-size: clamp(1.375rem, 2.4vw, 3rem); line-height: 1.2 !important; transition: color 0.2s ease; }
+@media (min-width: 640px) { .cast { display: flex; justify-content: space-evenly; padding-inline: 1.5%; --tall: min(16vw, 27svh); } }
+@media (min-width: 1024px) {
+  .bhawan { --arch: url(#grand-arch); padding-top: clamp(4.25rem, 10.5svh, 7rem); }
+  .lamp { display: block; }
+}
+
+/* A sandstone staircase. Phones see it from the front, wide screens from the side. */
+.stairs { --stone: #a93a1c; --tread: #eab183; --riser: #74220e; color: var(--color-ground); }
+.stair { position: relative; margin-inline: auto; width: calc(76% + var(--n) * 6%); }
+.stair::before {
+  content: "";
+  display: block;
+  height: 1.5rem;
+  background: var(--tread);
+  clip-path: polygon(3.6% 0, 96.4% 0, 100% 100%, 0 100%);
+}
+.stair-face { background: var(--stone); padding: 1.1rem 1.25rem 1.5rem; }
+.stair-musician { display: none; }
+@media (min-width: 1024px) {
+  .stairs-intro { width: 52%; margin-right: auto; }
+  .stairs {
+    --base: 11.5rem;
+    --rise: clamp(5.5rem, 6.6vw, 6.5rem);
+    --deep: clamp(2.25rem, 3.2vw, 3.5rem); /* how far each tread runs back */
+    --lift: 2.25rem; /* how much of the tread's top we can see */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: end;
+    margin-top: -5rem;
+    padding-left: clamp(3rem, 5vw, 6rem);
+  }
+  .stair { width: auto; margin: 0; }
+  .stair-face {
+    height: calc(var(--base) + (var(--n) - 1) * var(--rise));
+    padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+    /* Courses of cut stone, laid from the ground up so they line up across the steps. */
+    background: var(--stone) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='88'%3E%3Cpath d='M0 0h160v3H0zM0 44h160v3H0zM40 0h3v44h-3zM120 44h3v44h-3z' fill='%23a23719'/%3E%3C/svg%3E") left bottom;
+  }
+  .stair::before { /* tread */
+    position: relative;
+    height: var(--lift);
+    margin-left: calc(var(--deep) * -1);
+    clip-path: polygon(0 0, calc(100% - var(--deep)) 0, 100% 100%, var(--deep) 100%);
+  }
+  .stair::after { /* riser */
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(var(--deep) * -1);
+    width: calc(var(--deep) + 1px);
+    height: calc(var(--up) + var(--lift));
+    background: var(--riser);
+    clip-path: polygon(0 0, 100% var(--lift), 100% 100%, 0 calc(100% - var(--lift)));
+    --up: var(--rise);
+  }
+  .stair:first-child::after { --up: var(--base); }
+  .stair-musician {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    left: 46%;
+    bottom: calc(100% - 1.5rem);
+    width: auto;
+    height: clamp(12rem, 15vw, 15.5rem);
+    max-width: none;
+    transform: translateX(-50%);
+  }
+  .stair:nth-child(3) .stair-musician { height: clamp(10rem, 12.5vw, 13rem); }
+}
+
+/* Entrances follow the scroll in CSS only, so nothing is hidden without support or script. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hop { animation: hop 0.5s cubic-bezier(0.3, 0.6, 0.3, 1); transform-origin: 50% 100%; }
+  .lamp { animation: lamp 4s ease-in-out infinite alternate; }
+  .swap-in { animation: swap-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .grow {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+      transform-origin: left bottom;
+    }
+  }
+}
+@keyframes lamp { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes hop { 35% { transform: translateY(-9%) rotate(-4deg); } 70% { transform: translateY(0) rotate(3deg); } }
+@keyframes rise { from { opacity: 0.25; transform: translateY(28px); } }
+@keyframes grow { from { transform: scale(0.93); } }
+@keyframes swap-in { from { opacity: 0; transform: scale(1.03); } }
 
 .font-cinzel {
   font-family: var(--font-cinzel), serif;

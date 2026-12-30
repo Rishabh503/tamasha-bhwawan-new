@@ -8,6 +8,14 @@ import { FaShieldAlt, FaArrowLeft, FaSignInAlt } from "react-icons/fa";
 import { GiTempleGate } from "react-icons/gi";
 
 export default function AdminLayout({ children }) {
+  return (
+    <div className="legacy">
+      <AdminGate>{children}</AdminGate>
+    </div>
+  );
+}
+
+function AdminGate({ children }) {
   const { isAdmin, loading, isSignedIn, user } = useAuth();
   const router = useRouter();
   const [countdown, setCountdown] = useState(5);
