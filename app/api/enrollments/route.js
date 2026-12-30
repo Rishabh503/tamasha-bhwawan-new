@@ -39,6 +39,11 @@ export async function POST(request){
       return errorResponse('Course not found or not available', 404);
     }
 
+    // Paid courses are only unlocked when an admin approves the payment request.
+    if (Number(course.price) > 0) {
+      return errorResponse('Payment is required for this course', 402);
+    }
+
     // Check if already enrolled
     const existingEnrollment = await prisma.enrollment.findUnique({
       where: {

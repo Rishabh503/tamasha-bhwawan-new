@@ -1,12 +1,11 @@
 import { NextResponse } from "next/server";
-import { auth } from "@clerk/nextjs/server";
+import { isAdmin } from "../../../lib/auth";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req) {
   try {
-    const authResult = await auth();
-    if (!authResult?.userId) {
+    if (!(await isAdmin())) {
       return NextResponse.json({ 
         success: false,
         error: "Unauthorized" 
