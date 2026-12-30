@@ -435,7 +435,7 @@ export default function EditLiveQuiz({ params }) {
         </aside>
 
         {/* Right Column: Active Question Editor Workspace (CRUD: Update, Duplicate, Delete) */}
-        <main className="flex-1 flex flex-col overflow-y-auto p-4 sm:p-6 lg:p-8 bg-[#160305]/40">
+        <div className="flex-1 flex flex-col overflow-y-auto p-4 sm:p-6 lg:p-8 bg-[#160305]/40">
           {activeQuestion ? (
             <div className="max-w-4xl w-full space-y-4 mx-auto">
               {/* Header of Active Question */}
@@ -690,7 +690,7 @@ export default function EditLiveQuiz({ params }) {
               </button>
             </div>
           )}
-        </main>
+        </div>
       </div>
 
       {/* Delete Confirmation Modal for Question */}

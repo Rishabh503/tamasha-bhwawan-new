@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaGraduationCap, FaChevronLeft, FaChevronRight, FaAward, FaBookOpen, FaWhatsapp } from "react-icons/fa";
 import { GiLyre, GiTempleGate, GiMusicalNotes } from "react-icons/gi";
-import Link from "next/link";
+import Image from "next/image";
 
 const slides = [
   {
@@ -12,7 +12,7 @@ const slides = [
     badge: "Top Music Academy in Delhi & Online Sanctuary",
     title: "The Living Heritage of Hindustani Sangeet in Delhi",
     subtitle: "Premier music learning in Delhi & online Indian classical vocal training.",
-    description: "Tamasha Bhawan is Delhi's foremost Hindustani classical music academy, dedicated to rigorous vocal training, raga aesthetics, and Gandharva Mahavidyalaya Pune certified degree programs.",
+    description: "Tamasha Bhawan is a Hindustani classical music academy in Delhi. It teaches classical vocal online and in person, and prepares students for Gandharva Mahavidyalaya and UGC NET Music exams.",
     image: "/images/hero_classical_tanpura.jpg", // Handcrafted Indian Tanpura, Swaralipi manuscripts & Diya in Royal Darbar
     ctaText: "Explore Certified Courses",
     ctaLink: "#courses",
@@ -45,21 +45,30 @@ const slides = [
 const Hero = () => {
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  // The first slide renders fully visible in the server HTML (LCP, no-JS readers);
+  // entry animations only start once the carousel has moved.
+  const [hasMoved, setHasMoved] = useState(false);
+  const enterFrom = (state) => (hasMoved ? state : false);
+
+  const goTo = (next) => {
+    setHasMoved(true);
+    setCurrent(next);
+  };
 
   useEffect(() => {
     if (isPaused) return;
     const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
+      goTo((prev) => (prev + 1) % slides.length);
     }, 6000);
     return () => clearInterval(interval);
   }, [isPaused]);
 
   const prevSlide = () => {
-    setCurrent((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
+    goTo((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
   };
 
   const nextSlide = () => {
-    setCurrent((prev) => (prev + 1) % slides.length);
+    goTo((prev) => (prev + 1) % slides.length);
   };
 
   const currentSlide = slides[current];
@@ -74,16 +83,19 @@ const Hero = () => {
       <AnimatePresence mode="wait">
         <motion.div
           key={currentSlide.id}
-          initial={{ opacity: 0, scale: 1.08 }}
+          initial={enterFrom({ opacity: 0, scale: 1.08 })}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
           className="absolute inset-0 z-0"
         >
-          <img
+          <Image
             src={currentSlide.image}
-            alt={currentSlide.title}
-            className="w-full h-full object-cover object-center filter brightness-[0.72] contrast-105"
+            alt=""
+            fill
+            priority={currentSlide.id === 1}
+            sizes="100vw"
+            className="object-cover object-center filter brightness-[0.72] contrast-105"
           />
           {/* Lightened Royal Vignette & Atmospheric Gradients */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#160305] via-[#160305]/35 to-[#160305]/50"></div>
@@ -105,7 +117,7 @@ const Hero = () => {
         {/* Slide Counter & Badge */}
         <motion.div
           key={`badge-${currentSlide.id}`}
-          initial={{ opacity: 0, y: -15 }}
+          initial={enterFrom({ opacity: 0, y: -15 })}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#2a060a]/90 border border-[#d4af37]/50 backdrop-blur-md mb-6 shadow-2xl"
@@ -119,7 +131,7 @@ const Hero = () => {
         {/* Dynamic Title */}
         <motion.h1
           key={`title-${currentSlide.id}`}
-          initial={{ opacity: 0, y: 20 }}
+          initial={enterFrom({ opacity: 0, y: 20 })}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
           className="font-cinzel text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] mb-4 text-stone-100 max-w-4xl drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]"
@@ -135,7 +147,7 @@ const Hero = () => {
         {/* Subtitle */}
         <motion.p
           key={`sub-${currentSlide.id}`}
-          initial={{ opacity: 0, y: 15 }}
+          initial={enterFrom({ opacity: 0, y: 15 })}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           className="font-playfair italic text-lg sm:text-2xl text-[#f3e5ab] max-w-3xl mx-auto mb-4 font-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
@@ -146,7 +158,7 @@ const Hero = () => {
         {/* Narrative Description */}
         <motion.p
           key={`desc-${currentSlide.id}`}
-          initial={{ opacity: 0 }}
+          initial={enterFrom({ opacity: 0 })}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
           className="font-cormorant text-lg sm:text-xl text-[#f0e6d2] max-w-2xl mx-auto leading-relaxed mb-10 font-normal drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
@@ -157,7 +169,7 @@ const Hero = () => {
         {/* Primary High-Conversion Call To Actions */}
         <motion.div
           key={`cta-${currentSlide.id}`}
-          initial={{ opacity: 0, y: 20 }}
+          initial={enterFrom({ opacity: 0, y: 20 })}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
           className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
@@ -240,7 +252,7 @@ const Hero = () => {
         {slides.map((_, idx) => (
           <button
             key={idx}
-            onClick={() => setCurrent(idx)}
+            onClick={() => goTo(idx)}
             aria-label={`Go to slide ${idx + 1}`}
             className={`h-2 rounded-full transition-all duration-300 ${
               current === idx

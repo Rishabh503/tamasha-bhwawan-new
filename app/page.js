@@ -1,11 +1,23 @@
-import HomePage from '../components/homepage/HomePage';
-import React from 'react';
-import { homePageMetadata } from '../data/metaData';
+import HomePage from "../components/homepage/HomePage";
+import { JsonLd } from "../components/general/JsonLd";
+import { homeFaqs } from "../data/faq";
+import { faqJsonLd, homePageMetadata } from "../data/metaData";
+import { listArticles } from "./lib/content";
 
 export const metadata = homePageMetadata;
+export const revalidate = 600;
 
-const page = () => {
-  return <HomePage />;
-};
+export default async function Page() {
+  // The homepage must still render if the database is unreachable.
+  const articles = await listArticles({ take: 3 }).catch((error) => {
+    console.error("[HOME_ARTICLES]", error);
+    return [];
+  });
 
-export default page;
+  return (
+    <>
+      <JsonLd data={faqJsonLd(homeFaqs, "/")} />
+      <HomePage articles={articles} />
+    </>
+  );
+}

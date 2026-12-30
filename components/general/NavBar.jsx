@@ -19,14 +19,16 @@ export const Navbar = () => {
         <div className="flex items-center gap-3">
           <Link href="/" className="flex items-center gap-3 group">
             <img
-              src="https://res.cloudinary.com/dhe9p6bo0/image/upload/v1745699335/WhatsApp_Image_2025-04-27_at_01.46.00_31d81b70-removebg-preview_riv0f9.png"
-              alt="Tamasha Bhawan Logo"
+              src="https://res.cloudinary.com/dhe9p6bo0/image/upload/f_auto,q_auto,w_96/v1745699335/WhatsApp_Image_2025-04-27_at_01.46.00_31d81b70-removebg-preview_riv0f9.png"
+              alt=""
+              width={44}
+              height={44}
               className="h-11 w-11 object-contain group-hover:scale-105 transition-transform"
             />
             <div>
-              <h1 className="font-cinzel text-lg md:text-xl font-black tracking-wider text-stone-100 group-hover:text-[#f5e6a8] transition-colors">
+              <span className="block font-cinzel text-lg md:text-xl font-black tracking-wider text-stone-100 group-hover:text-[#f5e6a8] transition-colors">
                 TAMASHA BHAWAN
-              </h1>
+              </span>
               <span className="font-cormorant text-[11px] tracking-widest uppercase text-[#d4af37] block -mt-1 font-semibold">
                 Sanctuary of Sangeet
               </span>

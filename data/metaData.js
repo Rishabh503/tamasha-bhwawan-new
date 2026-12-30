@@ -1,317 +1,244 @@
-// metadata.js - Centralized SEO, GEO (Generative Engine Optimization) & AEO (Answer Engine Optimization) configuration
+// Central SEO configuration: site facts, page metadata and JSON-LD builders.
+// Only state facts that are also visible on the site.
+import { programmes } from "./programmes";
 
 export const siteConfig = {
   siteName: "Tamasha Bhawan",
-  siteTitle: "Tamasha Bhawan | Premier Indian Classical Music Academy & UGC NET Preparation",
   siteUrl: "https://www.tamashabhawan.com",
   description:
-    "Delhi's top Indian classical music academy & online learning sanctuary. Master Hindustani classical vocal, prepare for UGC NET Music (JRF), and earn Gandharva Mahavidyalaya Pune certifications with maestros.",
-  keywords: [
-    "music learning in delhi",
-    "top music academy in delhi",
-    "best music academy delhi",
-    "hindustani classical music classes delhi",
-    "ugc net preparation for music",
-    "ugc net music coaching",
-    "net jrf music syllabus",
-    "gandharva mahavidyalaya exam preparation",
-    "gandharva visharad vocal training",
-    "online classical music learning india",
-    "indian classical vocal classes",
-    "sangeet shastra granthalaya",
-    "raga shastra musicology",
-    "classical music teachers in delhi",
-    "learn khayal gayaki delhi",
-    "classical vocal classes for beginners",
-    "akhil bharatiya gandharva mahavidyalaya mandal",
-    "music net jrf notes"
-  ].join(", "),
-  author: "Tamasha Bhawan Faculty",
+    "Hindustani classical music academy in Delhi. Learn classical vocal online or in person, and prepare for Gandharva Mahavidyalaya and UGC NET Music exams.",
   logo: "https://res.cloudinary.com/dhe9p6bo0/image/upload/v1745699335/WhatsApp_Image_2025-04-27_at_01.46.00_31d81b70-removebg-preview_riv0f9.png",
-  image: "https://res.cloudinary.com/dhe9p6bo0/image/upload/v1745699335/WhatsApp_Image_2025-04-27_at_01.46.00_31d81b70-removebg-preview_riv0f9.png",
   phone: "+919310395103",
-  email: "contact@tamashabhawan.com",
-  address: {
-    streetAddress: "Sanctuary of Sangeet, Central Delhi",
-    addressLocality: "New Delhi",
-    addressRegion: "Delhi",
-    postalCode: "110001",
-    addressCountry: "IN"
-  },
-  geo: {
-    latitude: "28.6139",
-    longitude: "77.2090"
-  }
+  email: "tamashabhawan@gmail.com",
+  sameAs: [
+    "https://www.youtube.com/@TamashaBhawanMusic",
+    "https://t.me/tamashabhawanmusic",
+  ],
 };
 
-// Global metadata defaults
+export const absoluteUrl = (path = "/") =>
+  path === "/" ? siteConfig.siteUrl : new URL(path, siteConfig.siteUrl).toString();
+
+const defaultImage = {
+  url: "/images/og-default.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Tanpura and swaralipi manuscripts at Tamasha Bhawan",
+};
+
+// Every page declares its own canonical. The root layout must not set one,
+// otherwise pages without metadata claim to be duplicates of the homepage.
+export function pageMetadata({ title, description, path, image, openGraph = {} }) {
+  const images = [image ? { url: image, alt: title } : defaultImage];
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: absoluteUrl(path) },
+    openGraph: {
+      type: "website",
+      locale: "en_IN",
+      siteName: siteConfig.siteName,
+      url: absoluteUrl(path),
+      title,
+      description,
+      images,
+      ...openGraph,
+    },
+    twitter: { card: "summary_large_image", title, description, images: [images[0].url] },
+  };
+}
+
 export const globalMetadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: {
-    default: "Tamasha Bhawan | Top Music Academy in Delhi & Online Classical Music Learning",
-    template: "%s | Tamasha Bhawan",
-  },
+  title: { default: siteConfig.siteName, template: "%s | Tamasha Bhawan" },
   description: siteConfig.description,
-  keywords: siteConfig.keywords,
-  authors: [{ name: "Tamasha Bhawan", url: siteConfig.siteUrl }],
-  creator: "Tamasha Bhawan",
-  publisher: "Tamasha Bhawan",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  alternates: {
-    canonical: siteConfig.siteUrl,
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    url: siteConfig.siteUrl,
-    siteName: siteConfig.siteName,
-    title: "Tamasha Bhawan | Best Classical Music Academy in Delhi & UGC NET Music Prep",
-    description: siteConfig.description,
-    images: [
-      {
-        url: "/images/hero_classical_tanpura.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Tamasha Bhawan - Indian Classical Music Academy & Research Sanctuary",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tamasha Bhawan | Best Music Academy in Delhi & UGC NET Music",
-    description: siteConfig.description,
-    images: ["/images/hero_classical_tanpura.jpg"],
-  },
+  creator: siteConfig.siteName,
+  publisher: siteConfig.siteName,
+  robots: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
 };
 
-// Home Page Metadata
-export const homePageMetadata = {
-  ...globalMetadata,
-  title: "Music Learning in Delhi | Top Music Academy & UGC NET Preparation | Tamasha Bhawan",
+export const homePageMetadata = pageMetadata({
+  title: "Hindustani Classical Music Classes in Delhi | Tamasha Bhawan",
+  description: siteConfig.description,
+  path: "/",
+});
+
+export const aboutPageMetadata = pageMetadata({
+  title: "About Our Delhi Music Academy | Tamasha Bhawan",
   description:
-    "Ranked among the top music academies in Delhi. Learn Hindustani classical vocal, master Raga Shastra, prepare for UGC NET Music (JRF), and earn Gandharva Mahavidyalaya degrees online & offline.",
-  keywords: [
-    "music learning in delhi",
-    "top music academy in delhi",
-    "best music academy delhi",
-    "hindustani classical music classes delhi",
-    "ugc net preparation for music",
-    "ugc net music coaching delhi",
-    "gandharva mahavidyalaya exam preparation",
-    "gandharva visharad degree classes",
-    "online classical vocal classes delhi",
-    "indian classical music institute delhi",
-    "delhi classical music academy",
-    "learn classical vocal delhi ncr",
-    "music teacher in delhi",
-    "khayal gayaki classes delhi"
-  ].join(", "),
-  alternates: {
-    canonical: siteConfig.siteUrl,
-  },
-};
+    "How Tamasha Bhawan teaches Hindustani classical vocal in the Guru-Shishya tradition, how admission works, and answers to common questions about classes.",
+  path: "/about",
+});
 
-// About Page Metadata
-export const aboutPageMetadata = {
-  ...globalMetadata,
-  title: "About Us | Top Music Academy in Delhi | Tamasha Bhawan Faculty & Heritage",
+export const contactPageMetadata = pageMetadata({
+  title: "Contact Tamasha Bhawan | Music Classes in Delhi",
   description:
-    "Discover Tamasha Bhawan's lineage in Delhi. Renowned faculty from Gandharva Mahavidyalaya Pune, UGC NET JRF scholars, and maestros dedicated to authentic Guru-Shishya parampara.",
-  alternates: {
-    canonical: `${siteConfig.siteUrl}/about`,
-  },
-};
+    "Ask about admissions, online or Delhi classes, and exam preparation. Call or WhatsApp +91 93103 95103, or email Tamasha Bhawan.",
+  path: "/contact",
+});
 
-// Courses Page Metadata
-export const coursesPageMetadata = {
-  ...globalMetadata,
-  title: "Music Courses | UGC NET Music, Gandharva Exams & Classical Vocal Training",
+export const coursesPageMetadata = pageMetadata({
+  title: "Classical Vocal & Music Exam Courses | Tamasha Bhawan",
   description:
-    "Explore structured courses in Hindustani Classical Vocal, UGC NET Music Paper 2 JRF, Gandharva Prarambhik to Visharad exam preparations, and voice culture masterclasses in Delhi.",
-  alternates: {
-    canonical: `${siteConfig.siteUrl}/courses`,
-  },
-};
+    "Compare Tamasha Bhawan's courses: classical vocal from Prarambhik to Visharad for Gandharva exams, and light classical training in thumri, dadra and ghazal.",
+  path: "/courses",
+});
 
-// Articles Page Metadata
-export const articlesPageMetadata = {
-  ...globalMetadata,
-  title: "Sangeet Shastra Granthalaya | Musicology Treatises & Raga Shastra Articles",
+export const articlesPageMetadata = pageMetadata({
+  title: "Raga, Gharana & Music Theory Articles | Tamasha Bhawan",
   description:
-    "Read in-depth Hindustani musicology treatises, microtonal 22 Shruti breakdowns, Sangeet Ratnakar dissertations, and audio commentaries by senior maestros at Tamasha Bhawan.",
-  alternates: {
-    canonical: `${siteConfig.siteUrl}/articles`,
-  },
-};
+    "Read articles on Hindustani ragas, the 22 shrutis, gharana traditions and Sangeet Ratnakar, written for vocal students and UGC NET Music aspirants.",
+  path: "/articles",
+});
 
-// Live Quiz Page Metadata
-export const liveQuizPageMetadata = {
-  ...globalMetadata,
-  title: "Live Sangeet Quiz Arena | UGC NET & Gandharva Exam Practice Tests",
+export const productPageMetadata = pageMetadata({
+  title: "Riyaz Planner: 90-Day Music Practice Journal | Tamasha Bhawan",
   description:
-    "Compete live with music scholars across India. Real-time gamified quizzes on Raga Lakshanas, Taals, Gharana Lineages, and UGC NET Musicology exam questions.",
-  alternates: {
-    canonical: `${siteConfig.siteUrl}/live-quiz/join`,
-  },
-};
+    "A5 practice journal for Indian classical vocalists with 90 days of structured riyaz, daily logs, goal setting and 30+ paltas. ₹999, excluding shipping.",
+  path: "/product",
+  image: "/planner.jpg",
+});
 
-// GEO / AEO Structured Data Knowledge Graph (JSON-LD)
-export const masterJsonLdSchema = {
+const orgId = `${siteConfig.siteUrl}/#organization`;
+const websiteId = `${siteConfig.siteUrl}/#website`;
+
+// Sitewide entity graph.
+export const siteJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["MusicSchool", "EducationalOrganization", "LocalBusiness"],
-      "@id": `${siteConfig.siteUrl}/#organization`,
-      name: "Tamasha Bhawan",
-      alternateName: "Tamasha Bhawan Sanctuary of Sangeet",
+      "@type": ["EducationalOrganization", "LocalBusiness"],
+      "@id": orgId,
+      name: siteConfig.siteName,
       url: siteConfig.siteUrl,
       logo: siteConfig.logo,
-      image: siteConfig.image,
+      image: absoluteUrl(defaultImage.url),
       description: siteConfig.description,
       telephone: siteConfig.phone,
       email: siteConfig.email,
-      priceRange: "₹₹",
-      currenciesAccepted: "INR, USD, AED",
-      paymentAccepted: "Credit Card, Debit Card, UPI, Net Banking",
       address: {
         "@type": "PostalAddress",
-        streetAddress: siteConfig.address.streetAddress,
-        addressLocality: siteConfig.address.addressLocality,
-        addressRegion: siteConfig.address.addressRegion,
-        postalCode: siteConfig.address.postalCode,
-        addressCountry: siteConfig.address.addressCountry,
+        addressLocality: "Delhi",
+        addressCountry: "IN",
       },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: siteConfig.geo.latitude,
-        longitude: siteConfig.geo.longitude,
-      },
-      areaServed: [
-        { "@type": "City", name: "Delhi" },
-        { "@type": "City", name: "New Delhi" },
-        { "@type": "City", name: "Noida" },
-        { "@type": "City", name: "Gurgaon" },
-        { "@type": "Country", name: "India" },
-        { "@type": "Country", name: "United Arab Emirates" },
-        { "@type": "AdministrativeArea", name: "Worldwide Online" }
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:00",
+          closes: "21:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Saturday",
+          opens: "09:00",
+          closes: "18:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Sunday",
+          opens: "09:00",
+          closes: "16:00",
+        },
       ],
       knowsAbout: [
-        "Hindustani Classical Music",
-        "Indian Classical Vocal",
-        "UGC NET Music Examination",
-        "UGC NET JRF Musicology",
-        "Akhil Bharatiya Gandharva Mahavidyalaya Mandal Pune",
-        "Gandharva Visharad & Alankar",
-        "Raga Shastra & 22 Shrutis",
-        "Sangeet Ratnakar by Sarangadeva",
-        "Bhatkhande Swaralipi Notation System",
-        "Gwalior Gharana Khayal Gayaki",
-        "Voice Culture & Riyaz Techniques"
+        "Hindustani classical music",
+        "Khayal",
+        "Raga",
+        "UGC NET Music",
+        "Akhil Bharatiya Gandharva Mahavidyalaya Mandal examinations",
       ],
-      sameAs: [
-        "https://www.youtube.com/@tamashabhawan",
-        "https://www.instagram.com/tamashabhawan",
-        "https://wa.me/919310395103"
-      ],
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Classical Music Training & Certification Programs",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Course",
-              name: "UGC NET Music (JRF / Assistant Professor) Comprehensive Coaching",
-              description: "Complete analytical coverage of UGC NET Music syllabus, ancient treatises, theoretical papers, and live test series in Delhi.",
-              provider: { "@type": "Organization", name: "Tamasha Bhawan" }
-            }
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Course",
-              name: "Gandharva Mahavidyalaya Pune Examination Preparation",
-              description: "Structured vocal curriculum for Prarambhik, Praveshika, Madhyama, and Visharad examinations with practical riyaz & notation sheets.",
-              provider: { "@type": "Organization", name: "Tamasha Bhawan" }
-            }
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Course",
-              name: "Hindustani Classical Vocal Foundations & Khayal Gayaki",
-              description: "Authentic Guru-Shishya training in Swara Sadhana, Bandish rendition, Tala mastery, and Raga improvisation in Delhi.",
-              provider: { "@type": "Organization", name: "Tamasha Bhawan" }
-            }
-          }
-        ]
-      }
+      sameAs: siteConfig.sameAs,
     },
     {
       "@type": "WebSite",
-      "@id": `${siteConfig.siteUrl}/#website`,
+      "@id": websiteId,
       url: siteConfig.siteUrl,
-      name: "Tamasha Bhawan",
-      description: siteConfig.description,
-      publisher: {
-        "@id": `${siteConfig.siteUrl}/#organization`
-      },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: {
-          "@type": "EntryPoint",
-          urlTemplate: `${siteConfig.siteUrl}/articles?search={search_term_string}`
-        },
-        "query-input": "required name=search_term_string"
-      }
+      name: siteConfig.siteName,
+      inLanguage: "en-IN",
+      publisher: { "@id": orgId },
     },
-    {
-      "@type": "FAQPage",
-      "@id": `${siteConfig.siteUrl}/#faq`,
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Which is the top music academy in Delhi for Indian Classical Music?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Tamasha Bhawan is recognized as one of the top music academies in Delhi for Hindustani Classical Music, offering authentic vocal training, microtonal Shruti study, and recognized diploma and degree coaching affiliated with Gandharva Mahavidyalaya."
-          }
-        },
-        {
-          "@type": "Question",
-          name: "How can I prepare for the UGC NET Music exam with Tamasha Bhawan?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Tamasha Bhawan offers specialized UGC NET Music coaching covering ancient Sangeet Shastras (Natya Shastra, Sangeet Ratnakar, Brihaddeshi), Raga classifications, Tala theory, Gharana lineages, live mock quizzes, and previous years' question papers."
-          }
-        },
-        {
-          "@type": "Question",
-          name: "Are courses affiliated with Akhil Bharatiya Gandharva Mahavidyalaya Mandal?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes, our curriculum prepares students systematically for official Gandharva Mahavidyalaya Pune examinations from Prarambhik, Praveshika, Madhyama, to Visharad and Alankar degrees."
-          }
-        },
-        {
-          "@type": "Question",
-          name: "Can beginners in Delhi or outside join online classical music classes?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes, Tamasha Bhawan provides both online and offline classical vocal training designed for beginners as well as advanced scholars, featuring 1-on-1 feedback, notation sheets, and interactive riyaz sessions."
-          }
-        }
-      ]
-    }
-  ]
+  ],
 };
+
+export function breadcrumbJsonLd(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...items].map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function faqJsonLd(items, path) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${absoluteUrl(path)}#faq`,
+    mainEntity: items.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+}
+
+export const coursesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: programmes.map((programme, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "Course",
+      "@id": `${absoluteUrl("/courses")}#${programme.id}`,
+      url: `${absoluteUrl("/courses")}#${programme.id}`,
+      name: programme.title,
+      description: programme.desc,
+      educationalLevel: programme.level,
+      provider: { "@id": orgId },
+    },
+  })),
+};
+
+export const productJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "Riyaz Planner",
+  description:
+    "A5 music practice journal for Indian classical vocalists with 90 days of structured practice planning.",
+  image: [absoluteUrl("/planner.jpg"), absoluteUrl("/planner2.jpg")],
+  brand: { "@type": "Brand", name: siteConfig.siteName },
+  offers: {
+    "@type": "Offer",
+    url: absoluteUrl("/product"),
+    price: "999",
+    priceCurrency: "INR",
+    seller: { "@id": orgId },
+  },
+};
+
+export function articleJsonLd(article) {
+  const url = absoluteUrl(`/articles/${article.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: article.title,
+    description: article.excerpt || article.title,
+    image: absoluteUrl(article.coverImage || defaultImage.url),
+    datePublished: article.createdAt,
+    dateModified: article.updatedAt,
+    author: { "@type": "Person", name: article.authorName },
+    publisher: { "@id": orgId },
+    isPartOf: { "@id": websiteId },
+    mainEntityOfPage: url,
+    articleSection: article.category,
+    keywords: article.tags,
+    inLanguage: "en-IN",
+  };
+}

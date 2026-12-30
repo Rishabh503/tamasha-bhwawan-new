@@ -11,12 +11,15 @@ export const Footer = () => {
         <div className='md:col-span-1'>
           <div className="flex items-center space-x-3 mb-4">
             <img 
-              src="https://res.cloudinary.com/dhe9p6bo0/image/upload/v1745699335/WhatsApp_Image_2025-04-27_at_01.46.00_31d81b70-removebg-preview_riv0f9.png" 
-              alt="Logo" 
+              src="https://res.cloudinary.com/dhe9p6bo0/image/upload/f_auto,q_auto,w_96/v1745699335/WhatsApp_Image_2025-04-27_at_01.46.00_31d81b70-removebg-preview_riv0f9.png"
+              alt=""
+              width={40}
+              height={40}
+              loading="lazy"
               className="h-10 w-10 object-contain" 
             />
             <div>
-              <h2 className="font-cinzel text-lg font-bold tracking-wider text-stone-100">TAMASHA BHAWAN</h2>
+              <p className="font-cinzel text-lg font-bold tracking-wider text-stone-100">TAMASHA BHAWAN</p>
               <span className="font-cormorant text-xs text-[#d4af37] tracking-widest block uppercase">Sanctuary of Sangeet</span>
             </div>
           </div>
@@ -32,7 +35,9 @@ export const Footer = () => {
             <Link href='/' className='hover:text-[#f5e6a8] transition-colors'>Grand Home</Link>
             <Link href='/about' className='hover:text-[#f5e6a8] transition-colors'>About The Academy</Link>
             <Link href='/courses' className='hover:text-[#f5e6a8] transition-colors'>Certified Courses</Link>
-            <Link href='/#chronicle' className='hover:text-[#f5e6a8] transition-colors'>Sangeet Chronicle</Link>
+            <Link href='/articles' className='hover:text-[#f5e6a8] transition-colors'>Music Articles</Link>
+            <Link href='/product' className='hover:text-[#f5e6a8] transition-colors'>Riyaz Planner</Link>
+            <Link href='/contact' className='hover:text-[#f5e6a8] transition-colors'>Contact</Link>
           </nav>
         </div>
 
@@ -40,8 +45,8 @@ export const Footer = () => {
         <div>
           <h3 className='font-cinzel font-bold text-sm tracking-wider text-[#f5e6a8] uppercase mb-4'>Direct Inquiries</h3>
           <div className='flex flex-col gap-2.5 font-cormorant text-base text-stone-300'>
-            <p><strong className="text-stone-100 font-cinzel text-xs">Phone:</strong> +91 93103 95103</p>
-            <p><strong className="text-stone-100 font-cinzel text-xs">Email:</strong> tamashabhawan@gmail.com</p>
+            <p><strong className="text-stone-100 font-cinzel text-xs">Phone:</strong> <a href="tel:+919310395103" className="hover:text-[#f5e6a8]">+91 93103 95103</a></p>
+            <p><strong className="text-stone-100 font-cinzel text-xs">Email:</strong> <a href="mailto:tamashabhawan@gmail.com" className="hover:text-[#f5e6a8]">tamashabhawan@gmail.com</a></p>
             <p><strong className="text-stone-100 font-cinzel text-xs">Admissions:</strong> Open for New Batches</p>
           </div>
         </div>

@@ -61,7 +61,7 @@ const Contact = () => {
           </h1>
           <div className="h-0.5 w-24 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent mx-auto my-3"></div>
           <p className="text-base sm:text-xl text-[#f5e6a8]/90 font-cormorant italic leading-relaxed">
-            Have questions regarding admissions, vocal audition auditions, or certified taaleem? Send us a message and our gurus will respond promptly.
+            Have questions regarding admissions, vocal auditions, or certified taaleem? Send us a message and our gurus will respond promptly.
           </p>
         </div>
 
@@ -95,11 +95,12 @@ const Contact = () => {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
+                  <label htmlFor="contact-name" className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
                     Your Name *
                   </label>
                   <input
                     type="text"
+                    id="contact-name"
                     name="name"
                     required
                     value={formData.name}
@@ -110,11 +111,12 @@ const Contact = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
+                  <label htmlFor="contact-contact" className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
                     Contact Number *
                   </label>
                   <input
                     type="tel"
+                    id="contact-contact"
                     name="contact"
                     required
                     value={formData.contact}
@@ -127,11 +129,12 @@ const Contact = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
+                  <label htmlFor="contact-email" className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
                     Email Address *
                   </label>
                   <input
                     type="email"
+                    id="contact-email"
                     name="email"
                     required
                     value={formData.email}
@@ -142,11 +145,12 @@ const Contact = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
+                  <label htmlFor="contact-subject" className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
                     Subject *
                   </label>
                   <input
                     type="text"
+                    id="contact-subject"
                     name="subject"
                     required
                     value={formData.subject}
@@ -158,12 +162,13 @@ const Contact = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
+                <label htmlFor="contact-message" className="block text-xs font-cinzel font-bold uppercase text-[#e6ca65]/90 tracking-wider">
                   Detailed Message *
                 </label>
                 <textarea
                   rows={5}
-                  name="message"
+                  id="contact-message"
+                    name="message"
                   required
                   value={formData.message}
                   onChange={handleChange}
@@ -212,7 +217,7 @@ const Contact = () => {
                 </a>
 
                 <a 
-                  href="tel:9310395103"
+                  href="tel:+919310395103"
                   className="flex items-center gap-4 p-3 rounded-2xl bg-[#140305]/80 border border-[#d4af37]/20 hover:border-[#d4af37]/50 transition group"
                 >
                   <div className="w-12 h-12 rounded-xl bg-[#2a070c] border border-[#d4af37]/40 text-[#d4af37] flex items-center justify-center text-xl group-hover:scale-105 transition shrink-0">

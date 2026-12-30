@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -8,8 +6,10 @@ import Videos from "./components/Videos";
 import MusicChronicle from "./components/MusicChronicle";
 import Testimonials from "../general/Testimonials";
 import CTA from "../general/CTA";
+import { FAQSection } from "../about/FAQSection";
+import { homeFaqs } from "../../data/faq";
 
-const HomePage = () => {
+const HomePage = ({ articles }) => {
   return (
     <div className="bg-[#160305] text-[#2b1810] overflow-x-hidden">
       {/* 1. Hero Section */}
@@ -25,12 +25,15 @@ const HomePage = () => {
       <Videos />
 
       {/* 5. Music Reading & Lore Section */}
-      <MusicChronicle />
+      <MusicChronicle articles={articles} />
 
       {/* 6. Testimonials */}
       <Testimonials />
 
-      {/* 7. Final Enrollment CTA */}
+      {/* 7. Answers to common questions */}
+      <FAQSection items={homeFaqs} />
+
+      {/* 8. Final Enrollment CTA */}
       <CTA />
     </div>
   );

@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { GiScrollQuill, GiSoundWaves, GiTrophyCup, GiSparkles, GiTempleGate } from "react-icons/gi";
 import { FaAward, FaBookOpen } from "react-icons/fa";
+import Image from "next/image";
 import Link from "next/link";
 
 const About = () => {
@@ -23,10 +24,12 @@ const About = () => {
             {/* Elegant Victorian Double Frame */}
             <div className="relative rounded-3xl overflow-hidden shadow-2xl p-2.5 bg-gradient-to-br from-[#d4af37] via-[#f5e6a8] to-[#8c5916]">
               <div className="rounded-2xl overflow-hidden border border-[#2e080c] relative aspect-[4/5] bg-black">
-                <img
+                <Image
                   src="/images/hero_classical_tanpura.jpg"
-                  alt="Authentic Indian Classical Tanpura Riyaz & Sangeet Sadhana"
-                  className="w-full h-full object-cover filter contrast-105 hover:scale-105 transition-transform duration-700"
+                  alt="Tanpura beside handwritten swaralipi manuscripts and a lit diya"
+                  fill
+                  sizes="(min-width: 1024px) 480px, 100vw"
+                  className="object-cover filter contrast-105 hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1a0406]/85 via-transparent to-transparent"></div>
                 <div className="absolute bottom-5 left-5 right-5 text-white">

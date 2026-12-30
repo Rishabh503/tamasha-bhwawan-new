@@ -38,14 +38,14 @@ export const ContactSection = () => (
         </a>
         
         <a 
-          href="mailto:contact@tamashabhawan.com" 
+          href="mailto:tamashabhawan@gmail.com" 
           className="bg-gradient-to-b from-[#2e080c] to-[#1a0406] hover:from-[#3d0f14] hover:to-[#25060a] border-2 border-[#d4af37]/40 hover:border-[#d4af37] p-8 rounded-3xl text-center flex flex-col items-center justify-center transition-all hover:-translate-y-1.5 duration-300 shadow-xl group"
         >
           <div className="w-14 h-14 bg-[#140305] border border-[#d4af37]/40 text-[#d4af37] group-hover:text-white group-hover:border-[#d4af37] p-3.5 rounded-2xl mb-4 flex items-center justify-center transition shadow">
             <Mail size={24} />
           </div>
           <span className="font-cinzel font-bold text-white text-base tracking-wider block mb-1">Direct Inquiries</span>
-          <span className="text-xs text-[#e6ca65]/70 font-sans-modern">contact@tamashabhawan.com</span>
+          <span className="text-xs text-[#e6ca65]/70 font-sans-modern">tamashabhawan@gmail.com</span>
         </a>
         
         <a 

@@ -4,49 +4,10 @@ import React from "react";
 import { motion } from "framer-motion";
 import { FaGraduationCap, FaCheckCircle, FaAward, FaCalendarAlt, FaClock, FaCertificate } from "react-icons/fa";
 import { GiMusicalNotes, GiBookmarklet } from "react-icons/gi";
-import Link from "next/link";
+import Image from "next/image";
+import { programmes } from "../../../data/programmes";
 
 const Pathways = () => {
-  const courses = [
-    {
-      id: "classical-gandharva",
-      badge: "Govt. Recognized Certification",
-      title: "Learn Indian Classical Vocal Music",
-      subtitle: "Official Syllabus of Akhil Bhartiya Gandharva Mahavidyalaya (Pune)",
-      desc: "A rigorous and divine journey through the foundational pillars of Hindustani Classical Vocal. Designed for scholars seeking formal certification, university preparation, and profound swara mastery.",
-      image: "/images/hero_classical_sitar_tabla.jpg",
-      features: [
-        "Complete preparation for Gandharva Mahavidyalaya exams",
-        "Deep exploration of Ragas: Yaman, Bhairav, Jaunpuri, Bageshri & more",
-        "Khayal gayaki, Bandishes, Taan patterns & Laya variations",
-        "Personalized one-on-one Riyaz correction and guidance",
-        "Comprehensive PDF Notes, Swaralipi notations & audio stems"
-      ],
-      level: "Prarambhik to Visharad",
-      duration: "Structured Semester / Flexible",
-      enrollLink: "https://forms.gle/DMSC7CvMzZvCq8feA",
-      popular: true
-    },
-    {
-      id: "hindustani-light",
-      badge: "Voice Culture & Performance",
-      title: "Learn Hindustani Light Classical & Bhava",
-      subtitle: "Mastering Thumri, Dadra, Ghazal, and Voice Placement",
-      desc: "Unlock the expressive soul of your singing voice. Learn how to blend classical pitch accuracy with emotive aesthetics, microtonal meends, and soul-stirring semi-classical genres.",
-      image: "/images/hero_sangeet_shastra.jpg",
-      features: [
-        "Voice Culture: Breath control, octave range expansion, and resonance",
-        "Techniques of Thumri, Dadra, Bhajans & Ghazal phrasing",
-        "Murki, Khatka, and Meend ornamentation training",
-        "Singing with Tanpura & Tabla accompaniment",
-        "Studio recording insights & live performance etiquette"
-      ],
-      level: "Beginner to Intermediate",
-      duration: "Flexible Batches",
-      enrollLink: "https://forms.gle/DMSC7CvMzZvCq8feA",
-      popular: false
-    }
-  ];
 
   return (
     <section id="courses" className="py-24 px-6 md:px-16 dark-velvet-bg text-white relative overflow-hidden">
@@ -76,7 +37,7 @@ const Pathways = () => {
 
         {/* 2 Courses Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
-          {courses.map((c) => (
+          {programmes.map((c) => (
             <motion.div
               key={c.id}
               initial={{ opacity: 0, y: 30 }}
@@ -98,10 +59,12 @@ const Pathways = () => {
 
               {/* Course Header Banner Image */}
               <div className="relative h-60 sm:h-72 overflow-hidden">
-                <img
+                <Image
                   src={c.image}
-                  alt={c.title}
-                  className="w-full h-full object-cover filter brightness-90 hover:scale-105 transition-transform duration-700"
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 600px, 100vw"
+                  className="object-cover filter brightness-90 hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#200508] via-[#200508]/40 to-transparent"></div>
                 

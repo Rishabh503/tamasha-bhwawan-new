@@ -1,40 +1,12 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { FaBookOpen, FaFeatherAlt, FaClock } from "react-icons/fa";
 import { GiScrollUnfurled, GiFountainPen } from "react-icons/gi";
 
-const MusicChronicle = () => {
-  const articles = [
-    {
-      id: "khayal-evolution",
-      tag: "Gharana History",
-      title: "The Evolution of Khayal: From Royal Darbars to Modern Gharanas",
-      excerpt: "Unraveling how the sublime architecture of Khayal gayaki overtook Dhrupad during the late Mughal era, branching into the iconic aesthetic lineages of Gwalior, Agra, and Kirana.",
-      readTime: "7 min read",
-      author: "Pandit Sangeetacharya",
-      date: "Classical Lore"
-    },
-    {
-      id: "shruti-physics",
-      tag: "Acoustics & Svara",
-      title: "The Microtonal Tapestry: Decoding the 22 Shrutis of Indian Music",
-      excerpt: "A profound exploration into the mathematical ratios and emotional temperaments of Shrutis that differentiate delicate komal swaras across Raga Todi, Darbari, and Bhairav.",
-      readTime: "5 min read",
-      author: "Musicology Faculty",
-      date: "Theory & Science"
-    },
-    {
-      id: "samay-siddhanta",
-      tag: "Raga Aesthetics",
-      title: "Samay Siddhanta: The Classical Time Theory & Circadian Rhythms",
-      excerpt: "Why is Raga Bhairav reserved for dawn while Raga Yaman reigns at dusk? The scientific and metaphysical connections between diurnal cycles, emotional rasas, and svara frequencies.",
-      readTime: "9 min read",
-      author: "Tamasha Bhawan Scholar",
-      date: "Aesthetic Shastra"
-    }
-  ];
+const MusicChronicle = ({ articles }) => {
 
   return (
     <section id="chronicle" className="py-24 px-6 md:px-16 dark-velvet-bg text-white relative overflow-hidden">
@@ -73,10 +45,10 @@ const MusicChronicle = () => {
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="px-3 py-1 rounded-full bg-[#3b0d11] text-[#f5e6a8] border border-[#d4af37]/30 text-xs font-cinzel font-bold">
-                    {art.tag}
+                    {art.category}
                   </span>
                   <span className="text-xs text-stone-400 flex items-center gap-1 font-mono">
-                    <FaClock /> {art.readTime}
+                    <FaClock /> {art.readingTimeMin} min read
                   </span>
                 </div>
 
@@ -92,18 +64,24 @@ const MusicChronicle = () => {
               <div className="pt-4 border-t border-[#d4af37]/20 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <FaFeatherAlt className="text-[#d4af37] text-xs" />
-                  <span className="font-cormorant text-sm italic text-stone-300">{art.author}</span>
+                  <span className="font-cormorant text-sm italic text-stone-300">{art.authorName}</span>
                 </div>
 
-                <button
-                  onClick={() => alert(`"${art.title}" — Full treatise reading module coming soon in the Tamasha Bhawan Digital Library!`)}
+                <Link
+                  href={`/articles/${art.slug}`}
                   className="text-xs font-cinzel font-bold text-[#e5c158] hover:text-[#f5e6a8] uppercase tracking-wider transition"
                 >
-                  Read Manuscript →
-                </button>
+                  Read Article →
+                </Link>
               </div>
             </motion.div>
           ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <Link href="/articles" className="font-cinzel text-sm font-bold text-[#e5c158] hover:text-[#f5e6a8] transition">
+            Browse all articles →
+          </Link>
         </div>
 
       </div>

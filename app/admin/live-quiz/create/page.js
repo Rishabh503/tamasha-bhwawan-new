@@ -275,7 +275,7 @@ export default function CreateLiveQuiz() {
         </aside>
 
         {/* Right Column: Active Question Editor Workspace */}
-        <main className="flex-1 flex flex-col overflow-y-auto p-4 sm:p-6 lg:p-8 bg-[#160305]/40">
+        <div className="flex-1 flex flex-col overflow-y-auto p-4 sm:p-6 lg:p-8 bg-[#160305]/40">
           <div className="max-w-4xl w-full space-y-4">
             {/* Header of Active Question */}
             <div className="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-[#d4af37]/25">
@@ -498,7 +498,7 @@ export default function CreateLiveQuiz() {
               </div>
             </div>
           </div>
-        </main>
+        </div>
       </div>
     </div>
   );

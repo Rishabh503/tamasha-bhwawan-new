@@ -12,8 +12,8 @@ export async function GET(req, context) {
       return new NextResponse("Slug is required", { status: 400 });
     }
 
-    const article = await prisma.article.findUnique({
-      where: { slug },
+    const article = await prisma.article.findFirst({
+      where: { slug, isPublished: true },
     });
 
     if (!article) {

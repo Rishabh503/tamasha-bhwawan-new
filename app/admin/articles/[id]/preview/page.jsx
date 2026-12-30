@@ -264,7 +264,7 @@ export default function AdminArticlePreviewPage({ params }) {
           {/* ========================================================
               MIDDLE COLUMN (6 Cols): Main Article Reading Space
              ======================================================== */}
-          <main className="lg:col-span-6 bg-[#1b0406]/85 border border-[#d4af37]/35 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl backdrop-blur-md space-y-6">
+          <div className="lg:col-span-6 bg-[#1b0406]/85 border border-[#d4af37]/35 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl backdrop-blur-md space-y-6">
             
             {/* Category & Date Header */}
             <div className="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-[#d4af37]/25">
@@ -374,7 +374,7 @@ export default function AdminArticlePreviewPage({ params }) {
               </div>
             </div>
 
-          </main>
+          </div>
 
           {/* ========================================================
               RIGHT COLUMN (3 Cols): Related Reads, Ads & CTA Space
